@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Monitor · 2026 in review · Benchline Labs</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Circuit Monitor screened 2,305 federal appellate decisions in 2026. The Supreme Court has since granted review in four cases whose splits it flagged first.">
+<meta property="og:title" content="Circuit Monitor · 2026 in review">
+<meta property="og:description" content="Circuit Monitor screened 2,305 federal appellate decisions in 2026. The Supreme Court has since granted review in four cases whose splits it flagged first.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:ital,wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+/* Follows the Benchline one-pager (Circuit Monitor Autopilot v6.1): white sheet, navy ink, one blue,
+   heavy grotesque numbers, thick navy rules. The one loud element is the dot field. */
+:root {
+  --bg: #ffffff;
+  --panel: #eef2f7;
+  --ink: #0b1b2e;
+  --muted: #5a6472;
+  --rule: #d6dce5;
+  --blue: #2d55eb;
+  --dot: 11, 27, 46;
+  --display: "Bricolage Grotesque", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a111d; --panel: #131d2e; --ink: #e9eef6; --muted: #9aa6b8; --rule: #26334a; --blue: #7f9cff; --dot: 233, 238, 246;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a111d; --panel: #131d2e; --ink: #e9eef6; --muted: #9aa6b8; --rule: #26334a; --blue: #7f9cff; --dot: 233, 238, 246;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--body); }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 44px); }
+h1, h2, h3, .big { font-family: var(--display); font-stretch: 88%; text-wrap: balance; margin: 0; }
+h1 { font-weight: 800; font-size: clamp(46px, 9.6vw, 108px); line-height: 0.94; letter-spacing: -0.04em; }
+h1 .nb { white-space: nowrap; }
+h1 em, .blue { font-style: normal; color: var(--blue); }
+h2 { font-weight: 800; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.04; letter-spacing: -0.025em; }
+h3 { font-weight: 800; font-size: 21px; line-height: 1.2; letter-spacing: -0.01em; }
+p { margin: 0; max-width: 66ch; }
+a { color: var(--blue); }
+.label { font: 700 12.5px/1.3 var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.label.b { color: var(--blue); }
+.lede { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; max-width: 60ch; }
+.small { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.case { font-family: var(--display); font-stretch: 88%; font-style: italic; font-weight: 800; letter-spacing: -0.01em; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 26px 0 0; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font: 700 14px var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+.brand i { width: 14px; height: 14px; background: var(--blue); display: block; }
+.hero { padding: clamp(30px, 6vw, 60px) 0 26px; display: flex; flex-direction: column; gap: 24px; }
+.beta { font-size: 15px; color: var(--muted); max-width: 78ch; }
+.beta b { font: 700 12.5px var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-right: 8px; }
+
+/* dot field */
+.field { background: var(--panel); padding: 16px 16px 12px; }
+.field-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 0 2px 10px; }
+.tally { font: 600 14px var(--body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tally b { color: var(--ink); font-weight: 700; }
+.tally .fl { color: var(--blue); }
+canvas { display: block; width: 100%; }
+button.replay { font: 700 12px var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); background: transparent; border: 1.5px solid var(--blue); padding: 7px 13px; cursor: pointer; }
+button.replay:hover { background: var(--blue); color: var(--bg); }
+button.replay:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 10px 2px 0; font-size: 13.5px; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 8px; }
+.key i { display: inline-block; border-radius: 50%; }
+.k-plain { width: 5px; height: 5px; background: rgba(var(--dot), 0.4); }
+.k-4 { width: 7px; height: 7px; background: var(--blue); }
+.k-5 { width: 9px; height: 9px; background: var(--blue); box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--blue); }
+.k-g { width: 11px; height: 11px; border-radius: 0 !important; background: var(--ink); }
+
+section { padding: clamp(40px, 6vw, 70px) 0 0; display: flex; flex-direction: column; gap: 22px; }
+
+/* timelines: blue dots are flags, the navy square is the grant */
+.tl { position: relative; height: 22px; margin: 4px 11px 0 6px; }
+.tl .ln { position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--ink); transform-origin: left center; }
+.tl .d { position: absolute; top: 5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px var(--panel); }
+.tl .sq { position: absolute; right: -11px; top: 0; width: 22px; height: 22px; background: var(--ink); }
+.tl-ends { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; line-height: 1.35; }
+.tl-ends b { display: block; }
+.tl-ends span:last-child { text-align: right; }
+.anim .reveal .ln { transform: scaleX(0); }
+.anim .reveal .d, .anim .reveal .sq { opacity: 0; transform: scale(0.2); }
+.anim .reveal.in .ln { transform: scaleX(1); transition: transform 1.5s cubic-bezier(.3,.6,.2,1); }
+.anim .reveal.in .d { opacity: 1; transform: scale(1); transition: opacity .25s, transform .45s cubic-bezier(.2,1.6,.4,1); transition-delay: calc(var(--at) * 1.5s); }
+.anim .reveal.in .sq { opacity: 1; transform: scale(1); transition: opacity .2s, transform .5s cubic-bezier(.2,1.7,.4,1); transition-delay: 1.5s; }
+
+.study { background: var(--panel); padding: clamp(22px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 20px clamp(24px, 4vw, 56px); align-items: start; }
+@media (max-width: 760px) { .study { grid-template-columns: 1fr; } }
+.study .big { font-weight: 800; font-size: clamp(84px, 13vw, 132px); line-height: 0.86; letter-spacing: -0.05em; color: var(--blue); font-variant-numeric: tabular-nums; }
+.study .cap { font: 700 18px/1.3 var(--body); margin-top: 10px; display: block; max-width: 13ch; }
+.study .case { font-size: clamp(22px, 3vw, 28px); }
+.study .note { font-size: 16px; position: relative; padding-left: 22px; }
+.study .note::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+.card { background: var(--panel); padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; }
+.card .big { font-weight: 800; font-size: 60px; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.card .big small { font: 700 15px var(--body); letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+.card .case { font-size: 18.5px; line-height: 1.2; }
+.card .tl-ends { font-size: 13.5px; }
+.card p:not(.label) { font-size: 15.5px; }
+.card .label { display: flex; align-items: center; gap: 10px; }
+.nn { display: inline-grid; place-items: center; width: 24px; height: 24px; background: var(--ink); color: var(--bg); font: 700 13px var(--body); letter-spacing: 0; flex: none; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills span { font: 700 12.5px var(--body); padding: 4px 9px; border: 1.5px solid var(--muted); color: var(--muted); }
+.pills span.on { background: var(--blue); border-color: var(--blue); color: var(--bg); }
+
+/* three figures */
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px clamp(20px, 4vw, 48px); padding-bottom: 26px; border-bottom: 4px solid var(--ink); }
+.fig { display: flex; flex-direction: column; gap: 8px; }
+.fig .big { font-weight: 800; font-size: clamp(50px, 6.4vw, 68px); line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.fig .big small { font-size: 0.42em; letter-spacing: -0.02em; color: var(--muted); margin-left: 6px; }
+.fig p { font-size: 15.5px; }
+
+/* tables in the appendix style */
+.tablewrap { overflow-x: auto; border-top: 4px solid var(--ink); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 15px; line-height: 1.35; }
+th { text-align: left; font: 700 12px var(--body); letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); padding: 12px 14px 12px 0; border-bottom: 2px solid var(--ink); }
+table.t3 { min-width: 520px; }
+td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td small { display: block; color: var(--muted); font-size: 13.5px; }
+tr.grp td { font: 700 12.5px var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); padding: 16px 0 9px; border-bottom: 1px solid var(--rule); }
+tr.grp.sep td { border-top: 2px solid var(--ink); }
+.sc { display: inline-grid; place-items: center; width: 27px; height: 27px; border: 2px solid var(--ink); border-radius: 50%; font: 700 13.5px var(--body); }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td b.g { color: var(--blue); }
+td .late { color: var(--muted); font-style: italic; }
+.score3 { display: flex; flex-wrap: wrap; gap: 10px 34px; align-items: baseline; }
+.score3 span { font: 700 16px var(--body); }
+.score3 span b { font-family: var(--display); font-stretch: 88%; font-weight: 800; font-size: 40px; letter-spacing: -0.03em; margin-right: 7px; }
+.score3 .g b { color: var(--blue); }
+details { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 10px; font-size: 15px; max-width: 90ch; }
+
+/* coverage + pursuit, two columns under thick rules */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px clamp(24px, 5vw, 60px); align-items: start; }
+.col { border-top: 4px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+.lead { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: end; }
+.lead .big { font-weight: 800; font-size: clamp(50px, 6.4vw, 66px); line-height: 0.9; letter-spacing: -0.04em; color: var(--blue); font-variant-numeric: tabular-nums; }
+.lead span { font: 700 16.5px/1.3 var(--body); }
+.col p { font-size: 15.5px; }
+.bars { display: grid; gap: 12px; margin-top: 4px; }
+.bar { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; }
+.bar .lab { font: 700 14.5px var(--body); }
+.track { position: relative; height: 30px; border-left: 2px solid var(--ink); }
+.fill { height: 100%; background: rgba(var(--dot), 0.22); transform-origin: left center; }
+.bar.hi .fill { background: var(--blue); }
+.bar.mid .fill { background: color-mix(in srgb, var(--blue) 50%, var(--bg)); }
+.val { position: absolute; top: 50%; transform: translateY(-50%); padding-left: 9px; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.val.in { left: auto; padding: 0 9px 0 0; color: var(--bg); }
+.val b { font-family: var(--display); font-stretch: 88%; font-weight: 800; font-size: 20px; margin-right: 6px; }
+.anim .reveal .fill { transform: scaleX(0); }
+.anim .reveal.in .fill { transform: scaleX(1); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+
+.scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 28px; }
+.scale .row { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: start; padding: 14px 0; border-top: 1px solid var(--rule); }
+.scale .sc { width: 34px; height: 34px; font-size: 15px; }
+.scale .sc.hi { background: var(--blue); border-color: var(--blue); color: var(--bg); }
+.scale .d { font-size: 15px; line-height: 1.45; }
+.scale .d b { display: block; font-size: 13.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+
+.next { margin-top: clamp(44px, 7vw, 84px); background: #0b1b2e; color: #ffffff; }
+.next .wrap { padding-top: clamp(38px, 6vw, 68px); padding-bottom: clamp(38px, 6vw, 68px); display: flex; flex-direction: column; gap: 26px; }
+.next h2 { font-size: clamp(34px, 5.6vw, 62px); line-height: 0.98; letter-spacing: -0.035em; }
+.next h2 em { font-style: normal; color: #7f9cff; }
+.next p { color: #dfe6f1; }
+.next .label { color: #9fb0c8; }
+.next .label.b { color: #7f9cff; }
+.offer { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px clamp(20px, 4vw, 44px); border-top: 1px solid #2a3b55; padding-top: 24px; align-items: start; }
+.offer .big { font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -0.03em; color: #ffffff; }
+.offer p { font-size: 15.5px; margin-top: 8px; }
+.contact { background: #14263f; padding: 20px 22px; }
+.contact a { color: #ffffff; }
+footer { padding: 28px 0 60px; }
+footer .small + .small { margin-top: 10px; }
+footer p { max-width: 92ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><i></i>Benchline Labs</span>
+    <p class="label">Circuit Monitor · 2026 in review</p>
+  </header>
+
+  <div class="hero">
+    <h1>Find the next <span class="nb">cert-worthy</span> case <em>first.</em></h1>
+    <p class="lede">Circuit Monitor uses AI to read published opinions from all 13 federal circuits and flag circuit splits and cert candidates in a daily brief. In 2026 it screened 2,305 decisions. The Supreme Court has since granted review in four cases whose splits it flagged first, by 112 to 181 days.</p>
+
+    <div class="field">
+      <div class="field-head">
+        <div class="tally" aria-live="off"><b id="t-read">2,300</b> decisions screened · <b class="fl" id="t-flag">265</b> rated 4 or 5</div>
+        <button class="replay" id="replay" type="button">Replay the year</button>
+      </div>
+      <canvas id="field" role="img" aria-label="One dot for each of the 2,300 decisions screened since May 11, 2026, arranged by court of appeals and by date. Decisions rated 4 or 5 are drawn in blue. Four lines rise from flagged decisions to the Supreme Court line, ending in a square at the date review was granted."></canvas>
+      <div class="key">
+        <span><i class="k-plain"></i>one decision</span>
+        <span><i class="k-4"></i>rated 4</span>
+        <span><i class="k-5"></i>rated 5</span>
+        <span><i class="k-g"></i>review granted</span>
+      </div>
+    </div>
+    <p class="small">Each dot is one of the 2,300 decisions screened since May 11. The squares are the four grants: <b>1</b> Rhoney v. Barbosa da Cunha, <b>2</b> Nat’l Horsemen’s v. Black, <b>3</b> Ass’n of N.J. Rifle &amp; Pistol Clubs, <b>4</b> In re Grand Jury Subpoenas. The Court grants review for its own reasons. What the record shows is the order of events.</p>
+  </div>
+
+  <div class="study reveal">
+    <div>
+      <p class="label">Case study</p>
+      <div class="big" data-count="141">141</div>
+      <span class="cap">days before the Court granted review</span>
+    </div>
+    <div class="stack">
+      <div>
+        <div class="case">Rhoney v. Barbosa da Cunha</div>
+        <div>Review granted Oct. 1, 2026</div>
+      </div>
+      <div>
+        <div class="tl" role="img" aria-label="Timeline from May 13 to October 1, 2026. Six flags: May 13, July 1, July 30, July 31, August 14 and August 28. Review granted October 1.">
+          <span class="ln"></span>
+          <span class="d" style="left:0%;--at:0"></span>
+          <span class="d" style="left:34.8%;--at:.348"></span>
+          <span class="d" style="left:55.3%;--at:.553"></span>
+          <span class="d" style="left:56%;--at:.56"></span>
+          <span class="d" style="left:66%;--at:.66"></span>
+          <span class="d" style="left:75.9%;--at:.759"></span>
+          <span class="sq"></span>
+        </div>
+      </div>
+      <div class="tl-ends"><span><b>May 13</b>first flagged (7th Cir.)</span><span><b>Oct. 1</b>review granted</span></div>
+      <p class="note">Circuit Monitor flagged six decisions from five circuits on the question presented, the first 141 days before the Court granted review. Five of the six were flagged within a day of decision.</p>
+    </div>
+  </div>
+
+  <section>
+    <p class="label b">Since the December 3 sheet</p>
+    <h2>Three more flagged cases were granted in December.</h2>
+    <div class="more">
+      <div class="card reveal">
+        <div class="big" data-count="181">181<small>days</small></div>
+        <div class="case">Nat’l Horsemen’s Benevolent &amp; Protective Ass’n v. Black</div>
+        <div class="small">5th Cir., June 11 · rated 5 · S. Ct. Nos. 26-199, 26-201</div>
+        <div class="tl"><span class="ln"></span><span class="d" style="left:0%;--at:0"></span><span class="sq"></span></div>
+        <div class="tl-ends"><span><b>June 13</b>flagged</span><span><b>Dec. 11</b>review granted</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="big" data-count="151">151<small>days</small></div>
+        <div class="case">Ass’n of N.J. Rifle &amp; Pistol Clubs v. Att’y Gen.</div>
+        <div class="small">3d Cir., July 17 · rated 4 · S. Ct. No. 26-452 · granted on Question 2</div>
+        <div class="tl"><span class="ln"></span><span class="d" style="left:0%;--at:0"></span><span class="sq"></span></div>
+        <div class="tl-ends"><span><b>July 18</b>flagged</span><span><b>Dec. 16</b>review granted</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="big" data-count="112">112<small>days</small></div>
+        <div class="case">In re Grand Jury Subpoenas (N.Y. Att’y Gen.)</div>
+        <div class="small">2d Cir., Aug. 21 · rated 5 · S. Ct. No. 26-348</div>
+        <div class="tl"><span class="ln"></span><span class="d" style="left:0%;--at:0"></span><span class="sq"></span></div>
+        <div class="tl-ends"><span><b>Aug. 21</b>flagged</span><span><b>Dec. 11</b>review granted</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="figs">
+      <div class="fig">
+        <div class="big">98%<small>coverage</small></div>
+        <h3>Tested against CRS.</h3>
+        <p>Of the 63 splits in the Congressional Research Service’s monthly reports, April–September 2026, Circuit Monitor’s screen flagged 62 when given the same opinions.</p>
+      </div>
+      <div class="fig">
+        <div class="big">57<small>days earlier</small></div>
+        <h3>Eight weeks ahead of CRS.</h3>
+        <p>CRS reports monthly. Where the daily service caught the same split, it did so a median of 57 days earlier (range: 7 to 84).</p>
+      </div>
+      <div class="fig">
+        <div class="big"><span class="blue">38</span><small>petitions</small></div>
+        <h3>Now before the Supreme Court.</h3>
+        <p>Petitions from 38 more flagged decisions are pending. In eight, the Court has called for a response.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label b">The twelve, four weeks later</p>
+    <h2>Our December 3 sheet listed twelve pending petitions. Here is where they stand.</h2>
+    <div class="score3">
+      <span class="g"><b>3</b>granted</span>
+      <span><b>2</b>denied</span>
+      <span><b>7</b>still pending</span>
+    </div>
+    <div class="tablewrap">
+      <table class="t3">
+        <thead><tr><th>Score</th><th>Decision</th><th>At the Supreme Court</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="3">Review granted · 3</td></tr>
+          <tr><td><span class="sc">5</span></td><td><span class="case">Nat’l Horsemen’s Benevolent &amp; Protective Ass’n v. Black</span><small>5th Cir., June 11</small></td><td><b class="g">Granted Dec. 11</b><small>181 days after the flag</small></td></tr>
+          <tr><td><span class="sc">5</span></td><td><span class="case">In re Grand Jury Subpoenas (N.Y. Att’y Gen.)</span><small>2d Cir., Aug. 21</small></td><td><b class="g">Granted Dec. 11</b><small>112 days after the flag</small></td></tr>
+          <tr><td><span class="sc">4</span></td><td><span class="case">Ass’n of N.J. Rifle &amp; Pistol Clubs v. Att’y Gen.</span><small>3d Cir., July 17</small></td><td><b class="g">Granted Dec. 16</b><small>Limited to Question 2; 151 days after the flag</small></td></tr>
+          <tr class="grp sep"><td colspan="3">Still pending · 7</td></tr>
+          <tr><td><span class="sc">5</span></td><td><span class="case">Rodriguez Vazquez v. Bostock</span><small>9th Cir., July 30</small></td><td><b>Response requested Nov. 30</b><small>Response filed Dec. 18</small></td></tr>
+          <tr><td><span class="sc">5</span></td><td><span class="case">Rojas v. Olson</span><small>7th Cir., July 30</small></td><td><b>Response requested Nov. 24</b><small>Response filed Dec. 18</small></td></tr>
+          <tr><td><span class="sc">5</span></td><td><span class="case">Andrew v. Tinsley</span><small>10th Cir., Aug. 14</small></td><td><b>Distributed for Dec. 4, then Dec. 11</b><small>No ruling on the docket yet</small></td></tr>
+          <tr><td><span class="sc">4</span></td><td><span class="case">Guerrero Orellana v. Moniz</span><small>1st Cir., Aug. 13</small></td><td><b>Response requested Dec. 2</b><small>Response filed Dec. 18</small></td></tr>
+          <tr><td><span class="sc">4</span></td><td><span class="case">Pover v. Capital Group</span><small>9th Cir., July 30</small></td><td><b>Response requested Oct. 1</b><small>Distributed for conference Jan. 8</small></td></tr>
+          <tr><td><span class="sc">4</span></td><td><span class="case">Rivera-Perez v. Stover</span><small>2d Cir., Mar. 26</small></td><td><b>Response requested Oct. 13</b><small>Distributed for conference Jan. 8</small></td></tr>
+          <tr><td><span class="sc">4</span></td><td><span class="case">United States v. Pinkston</span><small>11th Cir., June 12</small></td><td><b>Response requested Oct. 30</b><small>Response now due Jan. 29</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">For scale: across every petition from a decision rated 4 or 5 that the Court has ruled on, 4 of 10 were granted. From decisions rated 3 or lower, 2 of 45 were granted. These are small counts, and we do not quote a rate from them.</p>
+  </section>
+
+  <section>
+    <p class="label b">Also pending</p>
+    <h2>Thirty-one more petitions from flagged decisions are before the Court.</h2>
+    <div class="score3">
+      <span><b>12</b>from decisions rated 5</span>
+      <span><b>19</b>from decisions rated 4</span>
+      <span><b>2</b>with a response requested</span>
+    </div>
+    <p class="small">Counted on the Supreme Court’s docket as of December 30, beyond the twelve above. Three more decisions rated 5 have an application to extend time on file and no petition yet.</p>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="col">
+        <p class="label">Coverage</p>
+        <div class="lead"><div class="big" data-count="2305">2,305</div><span>decisions screened since March; 57 (about 1 in 40) rated 5.</span></div>
+        <p>In all, 268 decisions were rated 4 or 5. Circuit Monitor reads each published opinion in full, 14.5 million words this year. Decisions rated 5 appear in the brief the same day or the next morning, and since November 19 they also go out at once as an alert.</p>
+        <p>Measured against the Congressional Research Service’s monthly reports for April–September 2026, its screen flagged 62 of 63 splits when given the same opinions.</p>
+      </div>
+      <div class="col reveal">
+        <p class="label">Cert pursuit rate</p>
+        <div class="lead"><div class="big" data-count="65" data-suffix="%">65%</div><span>of decisions rated 5 led to a cert petition or an application to extend time.*</span></div>
+        <div class="bars" role="img" aria-label="Cert pursuit rate among decisions at least 150 days old. Rated 5: 65 percent, 13 of 20. Rated 4: 27 percent, 21 of 78. Rated 3 or lower: 17 percent, 128 of 762.">
+          <div class="bar hi"><span class="lab">Rated 5</span><div class="track"><div class="fill" style="width:65%"></div><span class="val in" style="right:35%"><b>65%</b>13 of 20</span></div></div>
+          <div class="bar mid"><span class="lab">Rated 4</span><div class="track"><div class="fill" style="width:26.9%"></div><span class="val" style="left:26.9%"><b>27%</b>21 of 78</span></div></div>
+          <div class="bar"><span class="lab">3 or lower</span><div class="track"><div class="fill" style="width:16.8%"></div><span class="val" style="left:16.8%"><b>17%</b>128 of 762</span></div></div>
+        </div>
+        <p class="small">* Counted on decisions at least 150 days old on December 29, when the 90-day filing period and the longest extension, 60 days, have both run. That is 20 decisions rated 5, with a petition in 13. Counting every decision past the 90-day deadline, the figure is 50% (22 of 44): a rehearing petition restarts the clock, so the younger ones are still in play. The December 3 sheet showed 59% (16 of 27) on that count.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">How a decision is rated</p>
+    <div class="scale">
+      <div class="row"><span class="sc hi">5</span><span class="d">The court acknowledges a split, and the split decides the case.<b>57 decisions</b></span></div>
+      <div class="row"><span class="sc hi">4</span><span class="d">An acknowledged split that does not clearly decide this case.<b>211 decisions</b></span></div>
+      <div class="row"><span class="sc">3</span><span class="d">A divergence the court notes without deciding it.<b>179 decisions</b></span></div>
+      <div class="row"><span class="sc">0–2</span><span class="d">No split, or only a passing mention.<b>1,836 decisions</b></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label b">What to expect in 2027</p>
+    <h2>Next: research the law and the courtroom together.</h2>
+    <div class="more">
+      <div class="card">
+        <p class="label"><b class="nn">1</b>5D legal research · in development</p>
+        <h3>Five dimensions, one search.</h3>
+        <div class="pills" role="img" aria-label="Five dimensions: code and precedent, which today’s tools search, plus circuit, court and judge."><span>Code</span><span>Precedent</span><span class="on">Circuit</span><span class="on">Court</span><span class="on">Judge</span></div>
+        <p>Today’s tools search two: the code and the precedent that interprets it. Benchline adds the circuit, the court and your judge, all researched together. You see what the judge says, and how it applies to your case.</p>
+      </div>
+      <div class="card">
+        <p class="label"><b class="nn">2</b>Petition analysis · in development</p>
+        <h3>A first draft the day the case is decided.</h3>
+        <p>When a decision comes down, Benchline will prepare a first version of the petition: the strategy, the researched analysis, and the history of the legal issue. You know where the question stands in minutes, without working through a research database or writing up an assignment for an associate.</p>
+      </div>
+      <div class="card">
+        <p class="label"><b class="nn">3</b>District court monitor · in pilot</p>
+        <h3>The same watch, one level down.</h3>
+        <p>Circuit Monitor covers the courts of appeals. A district court monitor is next. Bankruptcy and criminal decisions are in pilot now, with more to come soon.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="next">
+  <div class="wrap">
+    <p class="label b">2027</p>
+    <h2>Circuit Monitor becomes a commercial product in the <em>first quarter of 2027.</em></h2>
+    <p class="lede">Benchline Labs LLC is preparing the commercial release now, and has begun speaking with investors, including family and friends, about an equity round to fund it.</p>
+    <p>We also welcome attorneys who want to join us and build it. The aim is a better tool for the profession: one that keeps a lawyer’s work privileged and confidential, and makes diligent work easier.</p>
+    <div class="offer">
+      <div>
+        <p class="label">Manual review, est.</p>
+        <div class="big" style="margin-top:8px">$500k+ /yr</div>
+        <p>Two attorneys reviewing over 2,000 decisions to identify the most promising cert cases.</p>
+      </div>
+      <div>
+        <p class="label b">Benchline license</p>
+        <div class="big" style="margin-top:8px">A fraction of the cost.</div>
+        <p>One license covers the entire practice group, with no per-seat or per-matter fees. Contact us for pricing and founding-member terms.</p>
+      </div>
+      <div class="contact">
+        <h3>Schedule a 20-minute demo, ask about the round, ask about joining, or just show your support.</h3>
+        <p>Charles Zuo<br><a href="mailto:charles@benchlinelabs.us">charles@benchlinelabs.us</a><br>929-631-0632</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <p class="small"><strong>Definitions and limits.</strong> “Flagged” refers to the date Circuit Monitor first identified the split. Counts come from a copy of the production database taken December 19, 2026, and from the Supreme Court’s public docket pages as fetched December 29 and 30, 2026. One unit is one appellate decision; consolidated appeals that share an opinion count once. A petition or an application to extend time is linked to a decision by circuit and court-of-appeals number. Of the 2,283 rated decisions, 676 were rated in a later catch-up run and not on the day they were screened; they are counted. Six decisions first rated 4 are counted at 5 because a second full read rated them 5. Two cases rated 1 were also granted review. The CRS comparison was measured November 17, 2026: the 62 of 63 is a replay on the text of the listed opinions, and the 57-day median covers the 33 splits the daily service caught as they came down. Manual-review cost is a Benchline estimate.</p>
+    <p class="small">Benchline Labs LLC provides research services, not legal advice. This page reports past results. It is not an offer to sell, or a solicitation of an offer to buy, any security.</p>
+    <p class="small">© 2026 Benchline Labs LLC</p>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fmt = function (n) { return n.toLocaleString("en-US"); };
+
+  // timelines, bars and big numbers animate once, when they scroll into view
+  function countUp(el) {
+    var to = parseFloat(el.dataset.count), suf = el.dataset.suffix || "", tail = el.querySelector("small"), t0 = null;
+    var node = el.firstChild;
+    if (el.dataset.done) return; el.dataset.done = "1";
+    function step(now) {
+      if (t0 === null) t0 = now; var a = Math.min(1, (now - t0) / 1500), v = Math.round(to * (1 - Math.pow(1 - a, 3)));
+      node.nodeValue = fmt(v) + suf;
+      if (a < 1) requestAnimationFrame(step);
+    }
+    if (node && node.nodeType === 3) requestAnimationFrame(step);
+  }
+  if (!reduce && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("anim");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in"); io.unobserve(e.target);
+        (e.target.matches("[data-count]") ? [e.target] : []).concat([].slice.call(e.target.querySelectorAll("[data-count]"))).forEach(countUp);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll(".reveal, .lead").forEach(function (el) { io.observe(el); });
+  }
+
+  var D = window.CMA; if (!D) return;
+  var LAB = ["1st", "2d", "3d", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "D.C.", "Fed."];
+  // days after May 11, 2026
+  var MONTHS = [["Jun", 21], ["Jul", 51], ["Aug", 82], ["Sep", 113], ["Oct", 143], ["Nov", 174], ["Dec", 204]];
+  // lane index, day the decision was flagged, day review was granted
+  var GRANTS = [{ lane: 6, day: 2, g: 143, n: 1 }, { lane: 4, day: 33, g: 214, n: 2 }, { lane: 2, day: 68, g: 219, n: 3 }, { lane: 1, day: 102, g: 214, n: 4 }];
+  var SWEEP = 5200, ARC = 900, GAP = 450;
+  var cv = document.getElementById("field"), cx = cv.getContext("2d");
+  var tRead = document.getElementById("t-read"), tFlag = document.getElementById("t-flag");
+
+  // deterministic scatter so every visit draws the same field
+  var seed = 20261230;
+  function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  var pts = [];
+  D.lanes.forEach(function (s, lane) {
+    for (var i = 0; i < s.length; i += 3) pts.push({ lane: lane, day: parseInt(s.substr(i, 2), 16), sc: +s[i + 2], jx: rnd(), jy: rnd() });
+  });
+  pts.sort(function (a, b) { return (a.day + a.jx) - (b.day + b.jx); });
+  GRANTS.forEach(function (g) {
+    var c = pts.filter(function (p) { return p.lane === g.lane && p.day === g.day && p.sc >= 4; });
+    g.p = c.sort(function (a, b) { return b.sc - a.sc; })[0] || { lane: g.lane, day: g.day, jx: .5, jy: .5, sc: 5 };
+  });
+  var totalFlag = pts.filter(function (p) { return p.sc >= 4; }).length;
+
+  var W, H, G, col = {};
+  function colors() {
+    var cs = getComputedStyle(document.documentElement), v = function (k) { return cs.getPropertyValue(k).trim(); };
+    col = { dot: v("--dot"), ink: v("--ink"), muted: v("--muted"), rule: v("--rule"), blue: v("--blue"), bg: v("--bg"), panel: v("--panel") };
+  }
+  function X(day) { return G.l + (W - G.l - G.r) * (day / D.days); }
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; var narrow = W < 560;
+    G = { l: narrow ? 34 : 46, r: 12, t: 48, b: 26, lane: narrow ? 19 : 25 };
+    H = G.t + G.lane * 13 + G.b;
+    cv.style.height = H + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // where each line meets the Supreme Court line; the December grants sit side by side
+    var x3 = Math.min(X(219), W - 12), x4 = Math.min(X(214), x3 - 22);
+    GRANTS[2].ex = x3; GRANTS[3].ex = x4; GRANTS[1].ex = x4 - 22; GRANTS[0].ex = X(143);
+  }
+  function px(p) { return X(Math.min(D.days, p.day + p.jx * 0.9)); }
+  function py(p) { return G.t + G.lane * p.lane + 4 + p.jy * (G.lane - 8); }
+
+  function draw(ms) {
+    var k = Math.min(1, ms / SWEEP), lineX = G.l + (W - G.l - G.r) * k;
+    cx.clearRect(0, 0, W, H);
+    cx.font = "700 11px Inter, 'Helvetica Neue', Arial, sans-serif"; cx.textBaseline = "middle";
+    // Supreme Court line
+    cx.strokeStyle = col.ink; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(G.l, 22); cx.lineTo(W - G.r, 22); cx.stroke();
+    cx.fillStyle = col.ink; cx.textAlign = "left"; cx.fillText(W < 560 ? "SUPREME COURT" : "SUPREME COURT OF THE UNITED STATES · REVIEW GRANTED", G.l, 8);
+    // lanes
+    cx.lineWidth = 1; cx.strokeStyle = col.rule;
+    for (var i = 0; i <= 13; i++) { var y = G.t + G.lane * i; cx.beginPath(); cx.moveTo(G.l, y); cx.lineTo(W - G.r, y); cx.stroke(); }
+    cx.font = "600 11px Inter, 'Helvetica Neue', Arial, sans-serif";
+    cx.fillStyle = col.muted; cx.textAlign = "right";
+    for (i = 0; i < 13; i++) cx.fillText(LAB[i], G.l - 8, G.t + G.lane * i + G.lane / 2);
+    cx.textAlign = "left";
+    MONTHS.forEach(function (m) { var x = X(m[1]); cx.beginPath(); cx.moveTo(x, G.t + G.lane * 13); cx.lineTo(x, G.t + G.lane * 13 + 5); cx.stroke(); cx.fillText(m[0], x + 4, H - 10); });
+    // dots
+    var read = 0, flag = 0, later = [];
+    for (i = 0; i < pts.length; i++) {
+      var p = pts[i], x = px(p), y = py(p), lit = x <= lineX;
+      if (lit) { read++; if (p.sc >= 4) flag++; }
+      if (p.sc >= 4 && lit) { later.push(p); continue; }
+      cx.fillStyle = "rgba(" + col.dot + "," + (p.sc >= 3 ? 0.5 : 0.26) + ")";
+      cx.beginPath(); cx.arc(x, y, 1.4, 0, 6.2832); cx.fill();
+    }
+    for (i = 0; i < later.length; i++) {
+      p = later[i]; x = px(p); y = py(p);
+      var age = k < 1 ? (lineX - x) / 60 : 9, pulse = age < 1 ? 1 + (1 - age) * 1.6 : 1, r = (p.sc === 5 ? 3 : 2.1) * pulse;
+      cx.fillStyle = col.blue; cx.globalAlpha = age < 1 ? 0.55 + 0.45 * age : 1;
+      cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fill(); cx.globalAlpha = 1;
+      if (p.sc === 5) { cx.strokeStyle = col.blue; cx.lineWidth = 1; cx.beginPath(); cx.arc(x, y, r + 2.2, 0, 6.2832); cx.stroke(); }
+    }
+    // reading line
+    if (k < 1) {
+      var gr = cx.createLinearGradient(lineX - 70, 0, lineX, 0); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, col.blue);
+      cx.globalAlpha = 0.16; cx.fillStyle = gr; cx.fillRect(lineX - 70, G.t, 70, G.lane * 13); cx.globalAlpha = 1;
+      cx.strokeStyle = col.blue; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(lineX, G.t - 6); cx.lineTo(lineX, G.t + G.lane * 13 + 4); cx.stroke();
+    }
+    // grants: a navy line from the flag to a navy square on the Supreme Court line
+    cx.font = "700 11px Inter, 'Helvetica Neue', Arial, sans-serif";
+    GRANTS.forEach(function (g, n) {
+      var a = Math.max(0, Math.min(1, (ms - SWEEP - n * GAP) / ARC)); if (a <= 0) return;
+      var x0 = px(g.p), y0 = py(g.p), x1 = g.ex, y1 = 22, ccx = x0 + (x1 - x0) * 0.55, ccy = y0 - 6;
+      var ease = 1 - Math.pow(1 - a, 3), steps = Math.max(2, Math.round(48 * ease));
+      cx.strokeStyle = col.ink; cx.lineWidth = 1.7; cx.beginPath(); cx.moveTo(x0, y0);
+      for (var s = 1; s <= steps; s++) { var t = (s / 48), u = 1 - t; cx.lineTo(u * u * x0 + 2 * u * t * ccx + t * t * x1, u * u * y0 + 2 * u * t * ccy + t * t * y1); }
+      cx.stroke();
+      cx.beginPath(); cx.arc(x0, y0, 6.5, 0, 6.2832); cx.stroke();
+      cx.fillStyle = col.blue; cx.beginPath(); cx.arc(x0, y0, 3.4, 0, 6.2832); cx.fill();
+      if (a >= 1) {
+        cx.fillStyle = col.ink; cx.fillRect(x1 - 9, y1 - 9, 18, 18);
+        cx.fillStyle = col.bg; cx.textAlign = "center"; cx.fillText(String(g.n), x1, y1 + 0.5); cx.textAlign = "left";
+      }
+    });
+    tRead.textContent = fmt(k < 1 ? read : D.n); tFlag.textContent = fmt(k < 1 ? flag : totalFlag);
+  }
+
+  var END = SWEEP + GRANTS.length * GAP + ARC + 50, start = null, raf = null, shown = END;
+  function frame(now) {
+    if (start === null) start = now;
+    shown = Math.min(END, now - start); draw(shown);
+    raf = shown < END ? requestAnimationFrame(frame) : null;
+  }
+  function play() { if (raf) cancelAnimationFrame(raf); start = null; if (reduce) { shown = END; draw(END); } else raf = requestAnimationFrame(frame); }
+  function relayout() { colors(); size(); if (!raf) draw(shown); }
+
+  colors(); size(); draw(END);                       // complete at rest before any motion
+  if (!reduce) setTimeout(play, 500);
+  document.getElementById("replay").addEventListener("click", play);
+  window.addEventListener("resize", relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", relayout);
+  new MutationObserver(relayout).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+</body>
+</html>
